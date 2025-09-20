@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lizi de mi corazón</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(to bottom, #fff8e7, #ffe066);
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    h1 {
+      color: #ffcc00;
+      font-size: 3rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      z-index: 10;
+      animation: fadeIn 3s ease-in-out;
+    }
+    .flower {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, #ffeb3b 40%, #fbc02d 100%);
+      border-radius: 50%;
+      animation: float 8s linear infinite;
+    }
+    .flower::before, .flower::after {
+      content: "";
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, #ffeb3b 40%, #fbc02d 100%);
+      border-radius: 50%;
+    }
+    .flower::before {
+      transform: rotate(45deg);
+    }
+    .flower::after {
+      transform: rotate(-45deg);
+    }
+    @keyframes float {
+      from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 1;
+      }
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <h1>Lizi de mi corazón</h1>
+  <script>
+    function createFlower() {
+      const flower = document.createElement("div");
+      flower.className = "flower";
+      flower.style.left = Math.random() * window.innerWidth + "px";
+      flower.style.animationDuration = (6 + Math.random() * 5) + "s";
+      document.body.appendChild(flower);
+
+      setTimeout(() => {
+        flower.remove();
+      }, 11000);
+    }
+    setInterval(createFlower, 400);
+  </script>
+</body>
+</html>
